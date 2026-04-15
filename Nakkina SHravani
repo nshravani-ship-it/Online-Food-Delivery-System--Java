@@ -1,0 +1,133 @@
+// Restaurant Class
+
+class FoodItem {
+    String itemName;
+    double price;
+
+    FoodItem(String itemName, double price) {
+        this.itemName = itemName;
+        this.price = price;
+    }
+
+    void displayItem() {
+        System.out.println(itemName + " - ₹" + price);
+    }
+}
+
+class Restaurant {
+    String name;
+    FoodItem[] menu;
+
+    Restaurant(String name, FoodItem[] menu) {
+        this.name = name;
+        this.menu = menu;
+    }
+
+    void displayMenu() {
+        System.out.println("Restaurant: " + name);
+        System.out.println("Menu:");
+        for (FoodItem item : menu) {
+            item.displayItem();
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        FoodItem[] items = {
+            new FoodItem("Burger", 120),
+            new FoodItem("Pizza", 250),
+            new FoodItem("Pasta", 180)
+        };
+
+        Restaurant r = new Restaurant("Food Palace", items);
+        r.displayMenu();
+    }
+}
+
+// FoodItem Class
+public class FoodItem {
+    String itemName;
+    double price;
+
+    // Constructor
+    public FoodItem(String itemName, double price) {
+        this.itemName = itemName;
+        this.price = price;
+    }
+
+    public void displayItem() {
+        System.out.println("Item Name: " + itemName);
+        System.out.println("Price: " + price);
+    }
+
+    // Main method (entry point)
+    public static void main(String[] args) {
+        FoodItem item1 = new FoodItem("Pizza", 250.0);
+        item1.displayItem();
+    }
+}
+
+// Order Class
+class FoodItem {
+    String name;
+    double price;
+
+    FoodItem(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+}
+
+class Order {
+    FoodItem[] menu;
+    int[] quantities;
+    double subtotal;
+    double deliveryCharge;
+    double tax;
+    double total;
+
+    Order(FoodItem[] menu, int[] quantities) {
+        this.menu = menu;
+        this.quantities = quantities;
+        calculateSubtotal();
+        calculateCharges();
+        calculateTotal();
+    }
+
+    void calculateSubtotal() {
+        subtotal = 0;
+        for (int i = 0; i < menu.length; i++) {
+            subtotal += menu[i].price * quantities[i];
+        }
+    }
+
+    void calculateCharges() {
+        deliveryCharge = 50;
+        tax = subtotal * 0.05;
+    }
+
+    void calculateTotal() {
+        total = subtotal + deliveryCharge + tax;
+    }
+
+    void displayOrder() {
+        System.out.println("Subtotal: " + subtotal);
+        System.out.println("Delivery: " + deliveryCharge);
+        System.out.println("Tax: " + tax);
+        System.out.println("Total: " + total);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        FoodItem item1 = new FoodItem("Burger", 100);
+        FoodItem item2 = new FoodItem("Pizza", 200);
+
+        FoodItem[] menu = {item1, item2};
+        int[] quantities = {2, 1};
+
+        Order order = new Order(menu, quantities);
+        order.displayOrder();
+    }
+}
